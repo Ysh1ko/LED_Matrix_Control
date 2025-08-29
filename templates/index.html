@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LED Matrix Controller</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container fade-in">
+        <h1>🎨 LED Matrix Controller</h1>
+        <div class="controls">
+            <div class="control-group">
+                <label for="colorPicker">Quick Color</label>
+                <input type="color" id="colorPicker" value="#ff0000" style="width: 60px; height: 40px; border: none; border-radius: 20px; cursor: pointer;">
+            </div>
+            <div class="control-group">
+                <label>Actions</label>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn-style" onclick="fillMatrix()">Fill All</button>
+                    <button class="btn-style" onclick="clearMatrix()">Clear All</button>
+                    <button class="btn-style" onclick="randomMatrix()">Random</button>
+                </div>
+            </div>
+        </div>
+        <div class="matrix-container">
+            <div class="matrix">
+                {% for y in range(8) %}
+                    {% for x in range(8) %}
+                        <input type="color" 
+                               class="led" 
+                               data-x="{{x}}" 
+                               data-y="{{y}}" 
+                               value="#000000"
+                               onchange="sendColor({{x}}, {{y}}, this.value)"
+                               title="LED ({{x}}, {{y}})">
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+        <div class="status" id="status">
+            Ready to control your LED matrix ✨
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
