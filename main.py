@@ -67,16 +67,22 @@ def set_led():
         g = int(request.args.get('g'))
         b = int(request.args.get('b'))
 
+        # Bounds checking
+        if not (0 <= x < 16 and 0 <= y < 16):
+            return "Error: x or y out of range (0–15)", 400
+        if not all(0 <= val <= 255 for val in (r, g, b)):
+            return "Error: RGB values must be 0–255", 400
+
         if arduino is None:
             print("Attempting to reconnect to Arduino...")
-            arduino = connect_arduino('COM5')
+            arduino = connect_arduino()
             if arduino is None:
                 return 'Error: Arduino not connected', 500
 
+        # Send command
         command = bytes([x, y, r, g, b])
         arduino.write(command)
         arduino.flush()
-        time.sleep(0.05)
 
         print(f"Sent: x={x}, y={y}, r={r}, g={g}, b={b}")
         return 'OK'
@@ -88,6 +94,7 @@ def set_led():
     except Exception as e:
         print(f"General error: {e}")
         return f'Error: {str(e)}', 500
+
     
 if __name__ == '__main__':
     if arduino is None:

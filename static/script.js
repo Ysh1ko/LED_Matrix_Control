@@ -60,7 +60,7 @@ function randomMatrix() {
             const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
             led.value = randomColor;
             sendColor(parseInt(led.dataset.x), parseInt(led.dataset.y), randomColor);
-        }, i * 25);
+        }, i * 100);
     });
     showStatus('Generating random pattern...', 'success');
 }

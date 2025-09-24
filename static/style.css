@@ -11,8 +11,8 @@ body {
     border-radius: 20px; 
     padding: 40px; 
     box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
-    max-width: 600px; 
-    width: 100%; 
+    max-width: 900px;  /* fits 16×16 comfortably */
+    width: 100%;
 }
 h1 { 
     text-align: center; 
@@ -47,23 +47,24 @@ button {
     justify-content: center; 
     margin-bottom: 30px; 
 }
-.matrix { 
-    display: grid; 
-    grid-template-columns: repeat(8, 1fr); 
-    gap: 4px; 
-    padding: 20px; 
-    background: #667eea; 
-    border-radius: 15px; 
-}
-.led { 
-    width: 35px; 
-    height: 35px; 
-    border: 2px solid #fff;
-    border-radius: 8px; 
-    box-shadow: 0 0 8px #667eea;
+.matrix {
+    display: grid;
+    grid-template-columns: repeat(16, 1fr); /* 16 columns now */
+    gap: 2px; /* smaller gap so it fits */
+    padding: 10px;
     background: #667eea;
-    cursor: pointer; 
+    border-radius: 15px;
 }
+
+.led {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #fff;
+    border-radius: 4px;
+    box-shadow: 0 0 4px #667eea;
+    cursor: pointer;
+}
+
 .status { 
     text-align: center; 
     margin-top: 20px; 

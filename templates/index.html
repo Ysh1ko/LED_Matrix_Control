@@ -25,19 +25,20 @@
         </div>
         <div class="matrix-container">
             <div class="matrix">
-                {% for y in range(8) %}
-                    {% for x in range(8) %}
+                {% for y in range(16) %}
+                    {% for x in range(16) %}
                         <input type="color" 
-                               class="led" 
-                               data-x="{{x}}" 
-                               data-y="{{y}}" 
-                               value="#000000"
-                               onchange="sendColor({{x}}, {{y}}, this.value)"
-                               title="LED ({{x}}, {{y}})">
+                            class="led" 
+                            data-x="{{x}}" 
+                            data-y="{{y}}" 
+                            value="#000000"
+                            onchange="sendColor({{x}}, {{y}}, this.value)"
+                            title="LED ({{x}}, {{y}})">
                     {% endfor %}
                 {% endfor %}
             </div>
         </div>
+
         <div class="status" id="status">
             Ready to control your LED matrix
         </div>
